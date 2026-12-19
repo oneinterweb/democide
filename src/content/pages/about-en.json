@@ -1,0 +1,26 @@
+{
+  "entryId": "about-en",
+  "language": "en",
+  "page": "about",
+  "title": "About the project",
+  "documentTitle": "About the project · Democide",
+  "eyebrow": "POWER AND ACCOUNTABILITY",
+  "intro": "Helping more people understand the danger of unchecked government power.",
+  "sections": [
+    {
+      "heading": "Our mission",
+      "body": "Democide is an independent, multi-lingual educational project. The purpose is to present critically important information in the study of government violence (democide), make relevant historic sources more easy to be consumed by a younger generation of learners, and finally, to normalize the idea of public accountability for those who govern."
+    },
+    {
+      "heading": "About R. J. Rummel",
+      "body": "Rudolph J. Rummel was a political scientist whose research examined war, collective violence, and government mass killing. The Power Kills archive presents his work and his argument that constraints on government power are essential to protecting human life."
+    },
+    {
+      "heading": "",
+      "body": "This site does not represent Rummel or the University of Hawaiʻi. The introductions published here are original project text, not translations of his work."
+    }
+  ],
+  "sourceLabel": "SOURCE",
+  "sourceTitle": "R. J. Rummel — About",
+  "sourceButton": "Read the original in English"
+}
