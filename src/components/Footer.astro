@@ -1,5 +1,6 @@
 ---
-import { copy } from '../translations';
+import { getSettings, getUi } from '../lib/content';
 const { lang } = Astro.props;
+const settings = getSettings();
 ---
-<footer class="wrap"><div><strong>Democide</strong><p>{copy[lang as 'en' | 'bg'].footer}</p><p>Sponsored by Threefold Christian Alliance <a href="https://www.threefold.life">www.threefold.life</a></p></div><span>EN / BG</span></footer>
+<footer class="wrap"><div><strong>{settings.brandName}</strong><p>{getUi(lang as 'en' | 'bg').footer}</p><p>{settings.sponsorLabel} {settings.sponsorName} <a href={settings.sponsorUrl}>{settings.sponsorUrl.replace(/^https?:\/\//, '')}</a></p></div><span>{settings.footerLanguages}</span></footer>

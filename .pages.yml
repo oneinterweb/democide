@@ -1,0 +1,286 @@
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/content/settings.json
+    fields:
+      - name: brandName
+        label: Brand name
+        type: string
+      - name: brandMark
+        label: Brand mark
+        type: string
+      - name: archiveUrl
+        label: Original archive URL
+        type: string
+      - name: aboutSourceUrl
+        label: About source URL
+        type: string
+      - name: democideSourceUrl
+        label: Democide chapter URL
+        type: string
+      - name: sponsorLabel
+        label: Sponsor label
+        type: string
+      - name: sponsorName
+        label: Sponsor name
+        type: string
+      - name: sponsorUrl
+        label: Sponsor URL
+        type: string
+      - name: footerLanguages
+        label: Footer language label
+        type: string
+
+  - name: ui
+    label: Interface copy
+    type: collection
+    path: src/content/ui
+    filename: "{primary}.json"
+    view:
+      fields: [language, project, footer]
+      primary: languageName
+    fields:
+      - name: entryId
+        label: Entry ID
+        type: string
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: bg, label: Bulgarian }
+      - name: languageName
+        label: Language name
+        type: string
+      - name: project
+        label: Project label
+        type: string
+      - name: languageLabel
+        label: Language switcher label
+        type: string
+      - name: skipToContent
+        label: Skip to content
+        type: string
+      - name: navAria
+        label: Navigation aria label
+        type: string
+      - name: navDemocide
+        label: Democide nav label
+        type: string
+      - name: navAbout
+        label: About nav label
+        type: string
+      - name: footer
+        label: Footer text
+        type: text
+
+  - name: homepage
+    label: Homepage
+    type: collection
+    path: src/content/homepage
+    filename: "{primary}.json"
+    view:
+      fields: [language, title, heading]
+      primary: title
+    fields:
+      - name: entryId
+        label: Entry ID
+        type: string
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: bg, label: Bulgarian }
+      - name: title
+        label: Document title
+        type: string
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: headingAccent
+        label: Heading accent
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: visit
+        label: Visit archive button
+        type: string
+      - name: learn
+        label: Learn more link
+        type: string
+      - name: artTop
+        label: Art panel top label
+        type: string
+      - name: artTitle
+        label: Art panel title
+        type: string
+      - name: artMiddle
+        label: Art panel middle
+        type: string
+      - name: artLast
+        label: Art panel last line
+        type: string
+      - name: artLeft
+        label: Art panel left label
+        type: string
+      - name: artRight
+        label: Art panel right label
+        type: string
+      - name: aboutLabel
+        label: Purpose label
+        type: string
+      - name: aboutTitle
+        label: Purpose title
+        type: string
+      - name: aboutText
+        label: Purpose text
+        type: text
+      - name: nextLabel
+        label: Mission label
+        type: string
+      - name: nextTitle
+        label: Mission title
+        type: string
+      - name: nextIntro
+        label: Mission intro
+        type: text
+      - name: step1Title
+        label: Step 1 title
+        type: string
+      - name: step1Text
+        label: Step 1 text
+        type: text
+      - name: step2Title
+        label: Step 2 title
+        type: string
+      - name: step2Text
+        label: Step 2 text
+        type: text
+      - name: step3Title
+        label: Step 3 title
+        type: string
+      - name: step3Text
+        label: Step 3 text
+        type: text
+      - name: sourceLabel
+        label: Source label
+        type: string
+      - name: sourceTitle
+        label: Source title
+        type: string
+      - name: sourceText
+        label: Source text
+        type: text
+      - name: sourceButton
+        label: Source button
+        type: string
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.json"
+    view:
+      fields: [language, page, title]
+      primary: title
+    fields:
+      - name: entryId
+        label: Entry ID
+        type: string
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: bg, label: Bulgarian }
+      - name: page
+        label: Page
+        type: select
+        options:
+          values:
+            - { value: about, label: About }
+            - { value: democide, label: Democide }
+      - name: title
+        label: Page title
+        type: string
+      - name: documentTitle
+        label: Document title
+        type: string
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Body
+            type: text
+      - name: sourceLabel
+        label: Source label
+        type: string
+      - name: sourceTitle
+        label: Source title
+        type: string
+      - name: sourceButton
+        label: Source button
+        type: string
+
+  - name: prefaces
+    label: Prefaces
+    type: collection
+    path: src/content/prefaces
+    filename: "{primary}.json"
+    view:
+      fields: [language, title]
+      primary: title
+    fields:
+      - name: entryId
+        label: Entry ID
+        type: string
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: bg, label: Bulgarian }
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: attribution
+        label: Attribution
+        type: string
+      - name: editorialNote
+        label: Editorial note
+        type: text
+      - name: body
+        label: Preface text
+        type: text
+
+settings:
+  content:
+    merge: true
