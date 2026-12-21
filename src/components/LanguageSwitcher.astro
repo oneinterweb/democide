@@ -142,7 +142,14 @@ const languages = [
     };
 
     panel.addEventListener('click', (event) => {
-      if (!entryFromEvent(event)) return;
+      const link = entryFromEvent(event);
+      if (!link) return;
+      const chosen = link.dataset.lang;
+      if (chosen === 'en' || chosen === 'bg') {
+        try {
+          localStorage.setItem('democide_lang', chosen);
+        } catch {}
+      }
       close(false);
     });
 
