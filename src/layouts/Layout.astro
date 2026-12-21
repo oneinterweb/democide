@@ -2,4 +2,23 @@
 import '../styles/global.css';
 const { lang, title, description } = Astro.props;
 ---
-<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><!-- Google tag (gtag.js) GA4 --><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VNS76RTG0B"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNS76RTG0B');</script></head><body><a class="skip" href="#main">{lang === 'bg' ? 'Към съдържанието' : 'Skip to content'}</a><slot /></body></html>
+<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><script is:inline>
+(function () {
+  if (location.pathname !== '/') return;
+  var chosen = null;
+  try {
+    var saved = localStorage.getItem('democide_lang');
+    if (saved === 'bg' || saved === 'en') chosen = saved;
+  } catch (e) {}
+  if (!chosen) {
+    var tags = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    chosen = 'en';
+    for (var i = 0; i < tags.length; i++) {
+      var tag = String(tags[i] || '').toLowerCase();
+      if (tag.indexOf('bg') === 0) { chosen = 'bg'; break; }
+      if (tag.indexOf('en') === 0) { chosen = 'en'; break; }
+    }
+  }
+  if (chosen === 'bg') location.replace('/bg/' + location.search + location.hash);
+})();
+</script><!-- Google tag (gtag.js) GA4 --><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VNS76RTG0B"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNS76RTG0B');</script></head><body><a class="skip" href="#main">{lang === 'bg' ? 'Към съдържанието' : 'Skip to content'}</a><slot /></body></html>
